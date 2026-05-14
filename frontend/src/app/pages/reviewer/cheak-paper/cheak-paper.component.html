@@ -1,0 +1,103 @@
+<div class="mnx">
+
+<div class="container-fluid" style="background-color: rgb(161, 180, 247); padding: 20px;">
+  <div class="container mt-2 ">
+    <div *ngIf="fileContent" class="row">
+      <div class="col-md-15 ">
+        <span class="p-2 d-block center" style="font-size: 1.2rem; font-weight: 500; background-color: rgb(227, 230, 241);">Paper Contents</span>
+        <div class="card p-4" style="border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="appNo" style="font-size: 1.2rem; font-family: Arial, sans-serif;"><b>Application No.</b></label>
+                <input type="text" class="form-control" id="appNo" [value]="fileContent.formId" readonly>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="stage" style="font-size: 1.2rem; font-family: Arial, sans-serif;"><b>Stage of Paper</b></label>
+                <input type="text" class="form-control" id="stage" [value]="fileContent.stage" readonly>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-4">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="title" style="font-size: 1.2rem; font-family: Arial, sans-serif;"><b>Title</b></label>
+                <input type="text" class="form-control" id="title" [value]="fileContent.title" readonly>
+              </div>
+            </div>
+          </div>
+
+          <!-- Show PDF in Page -->
+          <div class="text-center mt-4">
+            <iframe [src]="pdfSrc" width="100%" height="600px" style="border: none;"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ------------------------------------------------------------------------------------------------->
+
+
+
+       <!-- Feedback Section -->
+<div class="container-fluid" style="background-color: rgb(194, 213, 255); padding: 20px; width: 50rem;">
+  <!-- <div class="text-center" style="font-size: 1.6rem; font-weight: 550; color: rgb(81, 115, 235);">
+    Give Feedback
+  </div> -->
+  <span class="p-2 d-block center" style="font-size: 1.2rem; font-weight: 500; background-color: rgb(227, 230, 241); margin-top: 8px;">Give Feedback</span>
+  <!-- Form section -->
+  <div class="container" style="background-color: white; padding: 20px; border-radius: 10px;">
+    <!-- Update feedback -->
+    
+    <div style="margin-top: 2%">
+      <div class="form-group">
+        <label for="feedback" style="color: rgb(81, 115, 235); font-weight: bold;">Feedback</label>
+        <textarea class="form-control" id="feedback" name="feedback" rows="4" [(ngModel)]="paperCheck.feedBack"
+          style="resize: none;"></textarea>
+      </div>
+      <div class="form-group" style="margin-top: 2%">
+        <label for="marks" style="color: rgb(81, 115, 235); font-weight: bold;">Marks</label>
+        <input type="number" class="form-control" id="marks" name="marks" [(ngModel)]="paperCheck.marks">
+      </div>
+    </div>
+
+    <!-- Recommend not Recommend Section -->
+    <div class="mt-4">
+      <form (ngSubmit)="submitForm()">
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" id="recommend" name="recommendation" value="recommend"
+            [(ngModel)]="recommendation">
+          <label class="form-check-label" for="recommend" style="color: rgb(81, 115, 235); font-weight: bold;">Recommend</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" id="notRecommend" name="recommendation" value="notRecommend"
+            [(ngModel)]="recommendation">
+          <label class="form-check-label" for="notRecommend" style="color: rgb(81, 115, 235); font-weight: bold;">Not Recommend</label>
+        </div>
+        <div class="mt-3 text-center">
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+     
+
+
+      <!-- Back button -->
+      <!-- <div class="sticky-container">
+        <button class="sticky-button"><a routerLink="/reviewer-dashboard"
+            style="text-decoration: none; color: black;">Back</a></button>
+      </div> -->
+   
+

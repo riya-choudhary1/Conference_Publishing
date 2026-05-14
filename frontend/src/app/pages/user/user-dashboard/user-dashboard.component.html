@@ -1,0 +1,55 @@
+<div style="background-color: #b7d5f3;">
+    <div class="container">
+        <h1><b>Create New Submission</b></h1>
+        <form>
+            <!-- Title and Abstract Section -->
+            <fieldset>
+                <legend>Title and Abstract</legend>
+                <div class="form-group">
+                    <label for="title">Title:</label>
+                    <input title="title" type="text" id="title" name="title" required [(ngModel)]="title">
+                </div>
+                <mat-form-field class="full-width w-100" appearance="fill">
+                    <mat-label>Domain</mat-label>
+                    <mat-select name="domain" [(ngModel)]="domain">
+                        <mat-option *ngFor="let option of domainOptions" [value]="option">
+                            {{ option }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <div class="form-group">
+                    <label for="abstract">Abstract:</label>
+                    <textarea id="abstract" type="text" name="abstracta" required [(ngModel)]="abstracta"></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Authors Section -->
+            <fieldset>
+                <legend>Authors</legend>
+                <div class="form-group author-group" *ngFor="let author of authors; let i = index">
+                    <div class="author-container">
+                        <label for="authorName">Author Name:</label>
+                        <input type="text" id="authorName" name="authors" required [(ngModel)]="authors[i].name">
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required [(ngModel)]="authors[i].email">
+                    </div>
+                </div>
+                <button type="button" (click)="addAuthor()">Add Author</button>
+            </fieldset>
+
+            <!-- Files Section -->
+            <fieldset>
+                <legend>Files</legend>
+                <div class="file-upload-container form-group">
+                    <label for="fileUpload">Upload File (Max 10MB):</label>
+                    <input type="file" (change)="onChange($event)" id="fileUpload" name="fileUpload"
+                        accept=".pdf,.doc,.docx" required>
+                    <span id="fileUploadError" class="error-message"></span>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-btn" (click)="save()">Submit</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div style="background-color: #b7d5f3;">
+    <div class="container-fluid" style="padding: 20px;">
+        <div class="row justify-content-between align-items-center">
+            <div class="col-auto" id="mysubmissions">
+                <h1><b>My Submissions</b></h1>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-success mb-3" id="submitnew" routerLink="/create-submission">Submit
+                    New
+                    Conference</button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-10">
+                <table class="table table-bordered table-hover ">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Form Id</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Domain</th>
+                            <th scope="col">Submission Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let usersubm of usersubms; let i = index"
+                            [class]="i % 2 === 0 ? 'even-row' : 'odd-row'">
+                            <td>{{usersubm.formId}}</td>
+                            <td>{{usersubm.title}}</td>
+                            <td>{{usersubm.domain}}</td>
+                            <td>{{usersubm.submissionDate | date:'dd/MM/yyyy'}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

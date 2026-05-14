@@ -1,0 +1,57 @@
+<div class="ekart--header">
+    <div class="ekart-logo">
+        <!-- <img src="images/logo.jpeg"> -->
+        Conference 
+    </div>
+    <div class="ekart--header--nav">
+        <!--Top Menu-->
+        <!-- <top-menu></top-menu> -->
+        <div class="ekart--top--bar">
+            <a href="#" *ngIf="!isLoggedIn">Help</a>
+
+            <a href="#" *ngIf="!isLoggedIn">Cart</a>
+            
+            <a *ngIf="!isLoggedIn"
+            [routerLink]="'/'">Home</a>
+
+            <select *ngIf="!isLoggedIn" (change)="onDropdownChange($event)" style="border: none;background-color: transparent;:active{border: none;}">
+                <option value="/signup">SignUp-User</option>
+                <option value="/signup-reviewer">Signup-Reviewer</option>
+            </select>  
+
+            <a *ngIf="!isLoggedIn"
+            [routerLink]="'/login'"
+           
+            >Login
+        </a> 
+            
+
+
+        <a
+        (click)="logout()" 
+        *ngIf="isLoggedIn" mat-button >
+     Logout
+      </a>
+      
+      <button
+    *ngIf="isLoggedIn && user"
+    class="example-icon favorite-icon ml20"
+    mat-button
+    routerLink="/profile"
+     >
+    {{ user.username }}
+    </button>
+              
+        </div>
+        <div class="ekart--bottom--bar">
+            <!--Main Menu-->
+            <!-- <main-menu></main-menu> -->
+            <div class="ekart-menu" *ngIf="!isLoggedIn">
+                <a *ngFor="let menu of mainMenuitems" href="#" class="mm">{{menu}}</a>
+                <!-- <app-search></app-search> -->
+                
+            </div>
+        </div>
+        
+    </div>
+</div>

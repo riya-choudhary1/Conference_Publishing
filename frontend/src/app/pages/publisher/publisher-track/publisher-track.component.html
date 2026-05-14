@@ -1,0 +1,118 @@
+<div class="applicant container m-3 mt-4 mb-2">
+  <span class="mt-4 pb-2"
+  style="
+    font-size: 2.5rem;
+    font-weight: 650;
+    padding-left: 40px;
+    padding-top: 20px;
+  ">Track History</span>
+</div>
+
+<div class="w-100">
+  <div class="applicant container m-3 mb-5">
+    <!-- *ngFor = "let data of userData" -->
+    <table class="table mt-3 w-50" style="font-size: 1.20rem">
+      <tr class="w-50">
+        <th class="w-50">Application Number &nbsp;</th>
+        <td>{{ details.formId }}</td>
+      </tr>
+      <tr class="w-50">
+        <th class="w-50">Submission date &nbsp;</th>
+        <td>{{ details.submissionDate }}</td>
+      </tr>
+      <tr>
+        <th>Domain &nbsp;</th>
+        <td>{{ details.domain }}</td>
+      </tr>
+      <tr>
+        <th>Title &nbsp;</th>
+        <td>{{ details.title }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- // application status -->
+  <div class="applicationStatus mb-5">
+    <span class="p-2 d-block" style="
+        font-size: 1.5rem;
+        font-weight: 500;
+        background-color: rgb(227, 230, 241);
+      ">
+      &nbsp; Application Status
+    </span>
+    <div class="d-flex w-75 container">
+      <div class="w-25">
+        <table class="table table-bordered container mt-5" style="
+            font-size: 1.25rem;
+            background-color: rgb(227, 230, 241);
+            border: 1px solid rgb(133, 133, 133);
+            text-align: center;
+          ">
+          <tr>
+            <th>Stage</th>
+          </tr>
+          <tr>
+            <td>Pre-Screening</td>
+          </tr>
+          <tr>
+            <td>Camera Review</td>
+          </tr>
+          <tr>
+            <td>Presentation</td>
+          </tr>
+        </table>
+      </div>
+      <div class="w-75">
+        <table class="table table-bordered container mt-5" style="
+            font-size: 1.25rem;
+            background-color: rgb(227, 230, 241);
+            border: 1px solid rgb(133, 133, 133);
+            text-align: center;
+          ">
+          <tr>
+            <th>Date of Action</th>
+            <th>Remarks</th>
+            <th>Marks</th>
+          </tr>
+          <tr *ngFor="let user of userData">
+            <td>{{ user.update_date | date:'dd/MM/yyyy'}}</td>
+
+            <td>{{ user.feedBack }}</td>
+            <td>{{ user.marks }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-1 mb-5 pb-2">
+    <span class="p-2 d-block" style="
+        font-size: 1.5rem;
+        font-weight: 500;
+        background-color: rgb(227, 230, 241);
+      ">
+      &nbsp; Final Verdict
+    </span>
+    <div method="" class="m-3 p-2 mb-5" style="font-size: 1.25rem">
+      <form>
+        <input type="radio" id="approve" (click)="updateStatus(details.formId,4)" name="response" value="approve"
+          required />&nbsp;
+        <label for="approve">Approve</label>
+        &nbsp; &nbsp; &nbsp;
+        <input type="radio" id="reject" (click)="updateStatus(details.formId,6)" name="response" value="6"
+          required />&nbsp;
+        <label for="reject">Reject</label>
+        &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button type="submit" class="btn btn-secondary btn-lg">
+          <a routerLink="/publisher-list" class="button" style="color: aliceblue; text-decoration: none">
+            Submit</a>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+<div class="sticky-container">
+  <button class="sticky-button"><a routerLink="/publisher-list"
+      style="text-decoration: none; color: black;">Back</a></button>
+</div>

@@ -1,0 +1,42 @@
+
+<div class="bootstrap-wrapper">
+    <mat-card>
+  
+      <div class="container mt-4">
+        <table class="table table-striped">
+  
+          <thead class="text-center">
+            <tr style="height: 50px">
+              <th scope="col">Serial No.</th>
+              <th scope="col">UserId</th>
+              <th scope="col">First Name</th>
+              <th scope="col">Last Name</th>
+              <th scope="col">Username</th>
+              <th scope="col">Email</th>
+              <th scope="col">View</th>
+        
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <tr *ngFor="let u of pagedUsers; let i = index" style="height: 50px">
+              <td>{{ i + 1 + (pageSize * (currentPage - 1))  }}</td> <!-- Serial number column -->
+              <td>{{ u.id }}</td>
+              <td>{{ u.firstName }}</td>
+              <td>{{ u.lastName }}</td>
+              <td>{{ u.username }}</td>
+              <td>{{u.email}}</td>
+              <td>
+                <button mat-button color="primary" [routerLink]="['/forms', u.id]">View</button>
+              </td>
+            
+
+            </tr>
+          </tbody>
+        </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+        [length]="totalUsers" [pageSize]="pageSize"
+        (page)="pageChanged($event)">
+</mat-paginator>
+      </div>
+    </mat-card>
+  </div>

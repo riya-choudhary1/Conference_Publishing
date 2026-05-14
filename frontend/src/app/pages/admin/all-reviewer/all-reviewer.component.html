@@ -1,0 +1,45 @@
+<div class="bootstrap-wrapper">
+    <mat-card>
+  
+      <div class="container mt-4">
+        <table class="table table-striped">
+  
+          <thead>
+            <tr style="height: 50px">
+              <th scope="col">Serial No.</th>
+              <th scope="col">UserId</th>
+              <th scope="col">First Name</th>
+              <th scope="col">Last Name</th>
+              <th scope="col">Username</th>
+             
+              <th scope="col">Email</th>
+              <th scope="col">Doamin</th>
+              <th scope="col">Approved</th>
+              <th scope="col">Actions</th> 
+              <!-- <th scope="col">Status</th> -->
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <tr *ngFor="let reviewer of pagedReviewer; let i = index" style="height: 50px">
+              <td>{{ i + 1 + (pageSize * (currentPage - 1))  }}</td> <!-- Serial number column -->
+              <td>{{ reviewer.id }}</td>
+              <td>{{ reviewer.firstName }}</td>
+              <td>{{ reviewer.lastName }}</td>
+              <td>{{ reviewer.username }}</td>
+              <td>{{reviewer.email}}</td>
+              <td>{{reviewer.domain}}</td>
+              <td>{{reviewer.approved}}</td>
+              <td>
+                <!-- Add a button for approving the user -->
+                <button mat-button color="primary" (click)="approveUser(reviewer.id)">Approve</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+        [length]="totalReviewer" [pageSize]="pageSize"
+        (page)="pageChanged($event)">
+</mat-paginator>
+      </div>
+    </mat-card>
+  </div>

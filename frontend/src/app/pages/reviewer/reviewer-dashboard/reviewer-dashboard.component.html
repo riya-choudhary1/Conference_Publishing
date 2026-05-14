@@ -1,0 +1,110 @@
+<div class="container" style="background-color: #f8fcfd;">
+    <span class="p-2 d-block text-center" style="font-size: 1.6rem; font-weight: 550; background-color: rgb(55, 90, 218); color:white">
+        Reviewer Console
+    </span>
+
+    <div class="text-center mt-3">
+        <span class="p-2 d-block" style="font-size: 1.2rem; font-weight: 500; background-color: rgb(227, 230, 241);">
+            Papers to be evaluated
+        </span>
+    </div>
+
+    <!-- Papers at stage 0 -->
+    <div *ngIf="stage0Employees.length > 0" class="mt-3">
+        <span class="p-2 d-block" style="font-size: 1.2rem; font-weight: 500; background-color: #cbf381;">
+            Papers at Pre-Screening Stage
+        </span>
+        <table class="table table-bordered mt-2">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col" style="text-align: center;">FormId</th>
+                    <th scope="col" style="text-align: center;">Title</th>
+                    <th scope="col" style="text-align: center;">SubmissionDate</th>
+                    <th scope="col" style="text-align: center;">Domain</th>
+                    <th scope="col" style="text-align: center;">StageofPaper</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <tr *ngFor="let employee of stage0Employees">
+                    <td><a [routerLink]="['/cheak-paper', employee.formId]">{{employee.formId}}</a></td>
+                    <td>{{employee.title}}</td>
+                    <td>{{employee.submissionDate | date:'dd/MM/yyyy'}}</td>
+                    <td>{{employee.domain}}</td>
+                    <td><ng-container *ngIf="employee.stage === 0">
+                        Pre-Screening
+                    </ng-container></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Papers at stage 1 -->
+    <div *ngIf="stage1Employees.length > 0" class="mt-3">
+        <span class="p-2 d-block" style="font-size: 1.2rem; font-weight: 500; background-color:#7DDE92;">
+            Papers at Camera Review Stage
+        </span>
+        <table class="table table-bordered mt-2">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col" style="text-align: center;">FormId</th>
+                    <th scope="col" style="text-align: center;">Title</th>
+                    <th scope="col" style="text-align: center;">SubmissionDate</th>
+                    <th scope="col" style="text-align: center;">Domain</th>
+                    <th scope="col" style="text-align: center;">StageofPaper</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <tr *ngFor="let employee of stage1Employees">
+                    <td><a [routerLink]="['/cheak-paper', employee.formId]">{{employee.formId}}</a></td>
+                    <td>{{employee.title}}</td>
+                    <td>{{employee.submissionDate | date:'dd/MM/yyyy'}}</td>
+                    <td>{{employee.domain}}</td>
+                    <td><ng-container *ngIf="employee.stage === 1">
+                        Camera Review
+                    </ng-container></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Papers at stage 2 -->
+    <div *ngIf="stage2Employees.length > 0" class="mt-3">
+        <span class="p-2 d-block" style="font-size: 1.2rem; font-weight: 500; background-color:#2EBFA5;">
+            Papers at Presentation Stage
+        </span>
+        <table class="table table-bordered mt-2">
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col" style="text-align: center;">FormId</th>
+                    <th scope="col" style="text-align: center;">Title</th>
+                    <th scope="col" style="text-align: center;">SubmissionDate</th>
+                    <th scope="col" style="text-align: center;">Domain</th>
+                    <th scope="col" style="text-align: center;">StageofPaper</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <tr *ngFor="let employee of stage2Employees">
+                    <td><a [routerLink]="['/cheak-paper', employee.formId]">{{employee.formId}}</a></td>
+                    <td>{{employee.title}}</td>
+                    <td>{{employee.submissionDate | date:'dd/MM/yyyy'}}</td>
+                    <td>{{employee.domain}}</td>
+                    <td><ng-container *ngIf="employee.stage === 2">
+                        Presentation
+                    </ng-container></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- 
+<button (click)="fetchLists()">Fetch Lists</button>
+
+<h2>Container List</h2>
+<ul>
+  <li *ngFor="let id of containerList">{{ id }}</li>
+</ul>
+
+<h2>VM List</h2>
+<ul>
+  <li *ngFor="let id of vmList">{{ id }}</li>
+</ul> -->

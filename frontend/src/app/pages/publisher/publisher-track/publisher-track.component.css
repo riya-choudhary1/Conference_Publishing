@@ -1,0 +1,42 @@
+
+.applicant td{    
+    margin-top: 2px;
+    margin-bottom: 2px;
+    border: rgb(255, 255, 255);
+    border-style:solid;
+    background-color: rgb(227, 230, 241); 
+    padding-left: 15px;
+}
+.applicant th{
+    padding-left: 14px;
+    margin-left: 15px;
+}
+
+
+.applicationStatus tr{
+    padding: 5px;
+}
+.applicationStatus th{
+    padding: 10px;
+}
+.sticky-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ddd;
+  }
+  
+  .sticky-button {
+    margin: 0;
+    padding: 10px 20px;
+    background-color: rgb(227, 230, 241);
+
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }

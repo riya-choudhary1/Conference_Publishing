@@ -1,0 +1,29 @@
+<div class="w-100">
+    <span
+      class="p-2 pt-3 pb-3 d-block"
+      style="
+        font-size: 2rem;
+        font-weight: 500;
+        background-color: rgb(227, 230, 241);
+      "
+    >
+      &nbsp; Applications to give Final Verdict
+    </span>
+  </div>
+  <div class="border container mt-4 w-75">
+    <table class="table table-bordered container mt-2">
+      <tr>
+        <th class="p-2">Application Number</th>
+        <th>Title</th>
+      </tr>
+      <tr *ngFor="let list of lists">
+        <td style="cursor: pointer; text-decoration: underline;" class="p-2" (click)="fun(list.formId)">
+          <a >{{ list.formId }}</a>
+        </td>
+        <td>{{ list.title }}</td>
+      </tr>
+    </table>
+  </div>
+  <div class="sticky-container">
+    <button class="sticky-button"><a routerLink="/publisher-dashboard" style="text-decoration: none; color: black;">Back</a></button>
+  </div>

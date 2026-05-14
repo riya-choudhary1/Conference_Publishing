@@ -1,0 +1,41 @@
+
+
+td{    
+    margin-top: 2px;
+    margin-bottom: 2px;
+    padding:10px;
+    border: rgb(255, 255, 255);
+    border-style:solid;
+    background-color: rgb(227, 230, 241); 
+    /* text-align: center; */
+    /* padding-left: 30px; */
+
+}
+.domain td{
+    padding: 12px;
+}
+
+th{
+    padding-left : 5px;
+    margin-left: 15px;
+}
+.domain th{
+    padding-left : 14px;
+}
+
+#xxxx{
+    height: 475px;
+}
+
+#ppb{
+    display: flex;
+}
+
+#appd{
+    margin-right: 14rem;
+}
+
+#aappdd{
+    margin-top: 1.5rem;
+    margin-left: 2rem;
+}

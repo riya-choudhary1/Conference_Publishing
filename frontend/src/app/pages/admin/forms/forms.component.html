@@ -1,0 +1,35 @@
+<div class="bootstrap-wrapper">
+    <mat-card>
+      <div class="container mt-4">
+        <table class="table table-striped">
+  
+          <thead class="text-center">
+            <tr style="height: 50px">
+              <th scope="col">Serial No.</th>
+              <th scope="col">Application-Number</th>
+              <th scope="col">Title</th>
+              <th scope="col">Domain</th>
+              <th scope="col">Stage</th>
+              <th scope="col">SubmissionDate</th>
+             
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <tr *ngFor="let f of pagedFiles; let i = index" style="height: 50px">
+              <td>{{ i + 1 + (pageSize * (currentPage - 1)) }}</td> <!-- Serial number column -->
+              <td><a [routerLink]="['/journey-det',f.formId]">{{ f.formId }}</a></td>
+              <td>{{ f.title }}</td>
+              <td>{{ f.domain }}</td>
+              <td>{{ f.stage }}</td>
+              <td>{{ f.submissionDate | date }}</td>
+              
+            </tr>
+          </tbody>
+        </table>
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+        [length]="totalFiles" [pageSize]="pageSize"
+        (page)="pageChanged($event)">
+        </mat-paginator>
+      </div>
+    </mat-card>
+</div>

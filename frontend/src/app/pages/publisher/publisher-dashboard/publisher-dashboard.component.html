@@ -1,0 +1,77 @@
+<span class="p-2 d-block" style="
+    font-size: 1.4rem;
+    font-weight: 500; color:white;
+    background-color: rgb(13, 44, 156);
+  ">
+      &nbsp; Publisher Dashboard
+    </span>
+<div id="ppb">
+<div >
+  <div class="mb-4 mt-4 w-100" id="appd">
+    <span class="p-2 d-block" style="
+    font-size: 1.4rem;
+    font-weight: 500;
+    background-color: rgb(227, 230, 241);
+  ">
+      &nbsp; Applications insights
+    </span>
+
+    <div class="border p-4 m-4">
+      <table class="table w-75 m-5 mt-1 mb-1" style="font-size: 1.25rem;text-align: left">
+        <tr class="c0l-6">
+          <th class="pl-5 w-50">
+            Ongoing Conferences 
+          </th>
+          <td class="w-50" style="padding-left: 20px">6</td>
+        </tr>
+        <!-- *ngFor = "let app of appCount" -->
+        
+      </table>
+    </div>
+  </div>
+  <span class="p-2 d-block" style="
+    font-size: 1.4rem;
+    font-weight: 500;
+    background-color: rgb(227, 230, 241);
+  ">
+      &nbsp; Pending Applications
+    </span>
+  <canvas #combinedChart ></canvas>
+</div>
+<!-- new component -->
+
+<div>
+<div class="mb-4 w-100" id="aappdd">
+  <span class="p-2 d-block" style="
+      font-size: 1.4rem;
+      font-weight: 500;
+      background-color: rgb(227, 230, 241);
+    ">
+    &nbsp; Applications by domain
+  </span>
+
+  <div class="border m-4">
+    <div id="xxxx">
+      <canvas #pieChart ></canvas>
+    </div>
+  </div>
+</div>
+</div>
+
+
+</div>
+<!-- review status -->
+
+<div class="mb-5 w-100">
+  <span class="p-2 d-block mb-4" style="
+      font-size: 1.4rem;
+      font-weight: 500;
+      background-color: rgb(227, 230, 241);
+    ">
+    &nbsp; Applications for final verdict &nbsp; &nbsp; &nbsp;
+    <button type="submit" class="btn btn-secondary btn-lg">
+      <a style="text-decoration: none; color: aliceblue" routerLink="/publisher-list">Click Here
+      </a>
+    </button>
+  </span>
+</div>
